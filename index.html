@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astrafox - Mockup nowej strony</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #ffffff;
+        --ink: #0b3149;
+        --muted: #4b6478;
+        --line: #d7e1ea;
+        --brand: #0b3149;
+        --brand-dark: #08263a;
+        --accent: #f08a24;
+        --soft: #f4f8fc;
+        --shadow: 0 14px 40px rgba(11, 49, 73, 0.12);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 82% -8%, #dceaf6 0%, transparent 42%),
+          radial-gradient(circle at 0% 42%, #ffe7d2 0%, transparent 36%),
+          var(--bg);
+        line-height: 1.5;
+      }
+
+      .wrap {
+        width: min(1160px, 92vw);
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(21, 35, 35, 0.08);
+        background: rgba(247, 248, 245, 0.88);
+      }
+
+      .topbar .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 78px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .logo-fallback {
+        font-family: "Sora", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--brand);
+        text-transform: uppercase;
+      }
+
+      .logo-fallback span {
+        color: var(--accent);
+      }
+
+      .nav {
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .nav .cta-link {
+        color: #fff;
+        background: var(--accent);
+        padding: 0.65rem 1rem;
+        border-radius: 999px;
+      }
+
+      .hero {
+        padding: 4.5rem 0 2.5rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        border: 1px solid #cddbeb;
+        background: #f3f8fe;
+        color: #0b3149;
+        border-radius: 999px;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(2rem, 4.6vw, 3.4rem);
+        line-height: 1.12;
+        margin: 1rem 0 1rem;
+        max-width: 14.5ch;
+      }
+
+      .lead {
+        font-size: 1.13rem;
+        max-width: 62ch;
+        color: #294040;
+      }
+
+      .hero-actions {
+        margin-top: 1.4rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .value-intro {
+        margin-top: 1.25rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.95rem;
+      }
+
+      .btn {
+        text-decoration: none;
+        padding: 0.8rem 1.05rem;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border: 1px solid transparent;
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #0b3149, #165178);
+        box-shadow: 0 8px 22px rgba(11, 49, 73, 0.3);
+      }
+
+      .btn-ghost {
+        color: var(--ink);
+        border-color: #c5d4e1;
+        background: #f8fbff;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 1.15rem;
+      }
+
+      .stack-diagram {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .layer {
+        border-radius: 12px;
+        border: 1px solid #d9e4ee;
+        padding: 0.72rem 0.8rem;
+        background: #fcfdff;
+      }
+
+      .layer small {
+        display: block;
+        color: var(--muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.67rem;
+      }
+
+      .layer strong {
+        display: block;
+        margin-top: 0.16rem;
+      }
+
+      .layer p {
+        margin: 0.38rem 0 0;
+        font-size: 0.9rem;
+        color: #35524e;
+      }
+
+      .kpis {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .kpi {
+        border: 1px solid #d9e3ed;
+        border-radius: 12px;
+        padding: 0.65rem 0.75rem;
+        background: #fbfdff;
+      }
+
+      .kpi strong {
+        font-size: 1.25rem;
+        color: var(--brand-dark);
+      }
+
+      section {
+        padding: 2.2rem 0;
+      }
+
+      h2 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(1.45rem, 2.7vw, 2rem);
+        margin: 0 0 0.7rem;
+      }
+
+      .sub {
+        color: var(--muted);
+        max-width: 64ch;
+        margin-bottom: 1.1rem;
+      }
+
+      .cards-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.95rem;
+      }
+
+      .cards-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.95rem;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1rem;
+      }
+
+      .card h3 {
+        margin: 0 0 0.45rem;
+        font-size: 1.05rem;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .chip {
+        padding: 0.4rem 0.65rem;
+        border-radius: 999px;
+        border: 1px solid #cfdae6;
+        background: #f7fafe;
+        font-size: 0.83rem;
+        font-weight: 700;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .quote {
+        border-left: 4px solid var(--accent);
+        background: #fff8f1;
+        padding: 0.8rem 0.9rem;
+        border-radius: 10px;
+        color: #244055;
+      }
+
+      .footer-cta {
+        margin: 2rem 0 3rem;
+        background: linear-gradient(130deg, #0b3149, #194f74);
+        color: #f4fffb;
+        border-radius: 16px;
+        padding: 1.2rem;
+      }
+
+      .footer-cta .btn-ghost {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.36);
+        color: #fff;
+      }
+
+      .muted {
+        color: #c8dfd4;
+        font-size: 0.95rem;
+      }
+
+      .small-note {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .diagram-block {
+        margin-top: 0.9rem;
+        border: 1px solid #d9e4ee;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .diagram-block img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .diagram-caption {
+        padding: 0.65rem 0.75rem;
+        border-top: 1px solid #e5edf4;
+        font-size: 0.87rem;
+        color: #395569;
+        background: #f8fbff;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .cards-3,
+        .split,
+        .value-intro {
+          grid-template-columns: 1fr;
+        }
+
+        .cards-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .nav a:not(.cta-link) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="logo" href="#" aria-label="Astrafox">
+          <span class="logo-fallback">Astra<span>fox</span></span>
+        </a>
+        <nav class="nav">
+          <a href="#">Rozwiazania</a>
+          <a href="#">Technologie</a>
+          <a href="#">Case studies</a>
+          <a href="#">Kontakt</a>
+          <a href="#" class="cta-link">Umow konsultacje</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <span class="badge">Oferta #1: AI Data Platform</span>
+          <h1>Nowoczesny backend danych dla raportowania, analityki i AI</h1>
+          <p class="lead">
+            Zarzad i kadra menedzerska nie inwestuja w technologie dla samej
+            technologii. Inwestuja w szybsze decyzje, nizszy koszt calkowity i
+            stabilnosc operacyjna.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary">Umow bezplatna konsultacje</a>
+            <a href="#" class="btn btn-ghost">Zamow assessment migracyjny</a>
+          </div>
+
+          <div class="value-intro">
+            <article class="card">
+              <h3>Wartosc biznesowa</h3>
+              <p>
+                Firmy migruja, gdy obecny stack przestaje dotrzymywac tempa
+                zmian biznesowych: kazda modyfikacja trwa zbyt dlugo, utrzymanie
+                kosztuje coraz wiecej, a logika danych jest rozproszona.
+                Porzadkujemy ten obszar w jednym modelu danych z governance i
+                testami, przy zachowaniu obecnego frontu BI oraz etapowej
+                migracji z narzedzi takich jak Alteryx.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Definicja rozwiazania</h3>
+              <p>
+                Jedna, nowoczesna warstwa danych pod cale raportowanie i
+                analityke w firmie. Porzadkujemy dane z wielu systemow i
+                dostarczamy gotowe informacje do obecnego narzedzia BI.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Dlaczego firmy migruja z tradycyjnych narzedzi</h2>
+          <p class="sub">
+            Najczestsze powody zmiany to koszty licencji, rosnaca zlozonosc
+            utrzymania oraz ograniczona skalowalnosc recznie budowanych
+            procesow.
+          </p>
+          <div class="cards-3">
+            <article class="card">
+              <h3>1. Nizszy koszt calkowity (TCO)</h3>
+              <p>
+                Eliminujesz lub ograniczasz koszt drogich licencji ETL i
+                zmniejszasz liczbe narzedzi do utrzymania. Budzet przesuwa sie z
+                utrzymywania platform na realny rozwoj analityki biznesowej.
+              </p>
+            </article>
+            <article class="card">
+              <h3>2. Szybsze wdrazanie zmian</h3>
+              <p>
+                Zmiany w metrykach i modelach danych sa realizowane jako kod i
+                przechodza przez ustalony proces przegladow i testow. To skraca czas
+                od potrzeby biznesowej do gotowego raportu.
+              </p>
+            </article>
+            <article class="card">
+              <h3>3. Mniejsze ryzyko operacyjne</h3>
+              <p>
+                Ograniczasz reczne kroki i wiedze zamknieta w pojedynczych
+                workflow. Zyskujesz monitoring, audytowalnosc i latwiejsze
+                odtwarzanie procesow po zmianach.
+              </p>
+            </article>
+            <article class="card">
+              <h3>4. Zachowanie inwestycji w BI</h3>
+              <p>
+                Nie musisz zmieniac narzedzia raportowego. Tableau, Power BI,
+                Qlik i inne narzedzia moga zostac, a modernizacja obejmuje backend
+                danych.
+              </p>
+            </article>
+            <article class="card">
+              <h3>5. Skalowalnosc enterprise</h3>
+              <p>
+                Architektura oparta o Snowflake/PostgreSQL i dbt/Dagster lepiej
+                radzi sobie ze wzrostem wolumenu danych, liczby zrodel i zespolow
+                korzystajacych z analityki.
+              </p>
+            </article>
+            <article class="card">
+              <h3>6. Lepsza transparentnosc</h3>
+              <p>
+                Kazda zmiana jest wersjonowana, opisana i testowana. Zarzad i IT
+                widza, kto, co i kiedy zmienil w logice danych.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="panel">
+            <h2>Referencje i doswiadczenie</h2>
+            <p class="sub">
+              Budujemy rozwiazania BI i data dla organizacji z wielu sektorow:
+              FMCG, transport, energetyka, finanse, telekomunikacja, produkcja
+              i farmacja.
+            </p>
+            <div class="cards-3">
+              <article class="card">
+                <h3>Skala doswiadczenia</h3>
+                <p>
+                  Ponad 1100 wdrozen i ponad 1000 klientow. Projekty realizujemy
+                  od strategii danych po utrzymanie i rozwoj BI.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Wiedza i edukacja</h3>
+                <p>
+                  Ponad 10 lat rozwoju kompetencji Center of Excellence i setki
+                  szkolen narzedziowych oraz warsztatow dla zespolow biznesowych
+                  i IT.
+                </p>
+              </article>
+              <article class="card">
+                <h3>Model wspolpracy</h3>
+                <p>
+                  Wdrozenia, migracje, outsourcing BI, SLA i doradztwo
+                  architektoniczne. Odpowiadamy za rezultat, a nie tylko
+                  realizacje zadan.
+                </p>
+              </article>
+            </div>
+            <div class="quote" style="margin-top: 0.9rem;">
+              Przyklady marek widocznych na stronie: DPD, JLL, Heinz, Unilever,
+              Bayer, E.ON, Polkomtel, PayU, FedEx, Allegro.
+            </div>
+            <p class="small-note">
+              Logotypy i cytaty publikujemy wylacznie zgodnie z udzielonymi
+              zgodami.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Migracja z Alteryx i innych tradycyjnych narzedzi</h2>
+          <p class="sub">
+            Prowadzimy migracje etapowo, tak aby ograniczyc ryzyko i utrzymac
+            ciaglosc raportowania biznesowego.
+          </p>
+          <div class="cards-2">
+            <article class="card">
+              <h3>Co migrujemy</h3>
+              <p>
+                Procesy ETL, logike transformacji, harmonogramy uruchomien,
+                walidacje danych oraz warstwe przygotowania danych pod raporty.
+                Celem jest odtworzenie kluczowych procesow bez przestojow.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Co moze zostac bez zmian</h3>
+              <p>
+                Dashboardy i front raportowy (np. Tableau, Power BI, Qlik) moga
+                dzialac dalej. Zmiana dotyczy glownie backendu, co ogranicza
+                opor organizacyjny i czas wdrozenia.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Jak wyglada sciezka przejscia</h3>
+              <p>
+                1) Assessment 2-3 tygodnie, 2) pilot 4-8 tygodni na 1-2
+                procesach, 3) stopniowe skalowanie. Kazdy etap ma KPI i decyzje
+                kontynuacyjne.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Dlaczego to jest bezpieczniejsze</h3>
+              <p>
+                Dzialamy rownolegle do obecnych procesow i porownujemy wyniki na
+                danych rzeczywistych. Przejscie na nowy pipeline nastepuje dopiero
+                po potwierdzeniu jakosci i stabilnosci.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Priorytety C-level i Head of BI/IT</h2>
+          <p class="sub">
+            Te trzy obszary najczesciej decyduja o uruchomieniu modernizacji
+            backendu danych w duzych organizacjach.
+          </p>
+          <div class="cards-3">
+            <article class="card">
+              <h3>Nizszy TCO</h3>
+              <p>
+                Ograniczenie kosztow licencji ETL i pracy manualnej przy
+                utrzymaniu procesow raportowych.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Szybsze zmiany</h3>
+              <p>
+                Nowe metryki i zrodla danych wdrazane w przewidywalnym rytmie,
+                bez recznego klejenia procesow.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Lepsza kontrola</h3>
+              <p>
+                Procesy jako kod, testy i audytowalnosc zmian daja IT i
+                biznesowi pelny obraz tego, co dziala na produkcji.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Outsourcing BI + modernizacja stacku</h2>
+          <p class="sub">
+            Nie ma koniecznosci wyboru miedzy utrzymaniem obecnego BI a
+            transformacja technologiczna. Prowadzimy oba obszary rownolegle.
+          </p>
+          <div class="cards-3">
+            <article class="card">
+              <h3>Utrzymanie i SLA</h3>
+              <p>
+                Opieka nad raportowaniem, srodowiskami BI, zgloszeniami i
+                krytycznymi procesami operacyjnymi.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Rozwoj raportowania</h3>
+              <p>
+                Dashboardy zarzadcze, KPI i metryki pod cele biznesowe oraz
+                zmieniajace sie potrzeby dzialow.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Migracja etapowa</h3>
+              <p>
+                Zachowujesz Tableau/Power BI, a backend danych modernizujemy w
+                bezpiecznych krokach.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Use cases</h2>
+          <p class="sub">
+            Zakres prac bazuje na wieloletnich projektach w finansach,
+            logistyce, sprzedazy, produkcji i obsludze srodowisk BI.
+          </p>
+          <div class="cards-3">
+            <article class="card">
+              <h3>Sprzedaz i dystrybucja</h3>
+              <p>
+                Integracja danych z wielu regionow, automatyzacja odswiezania,
+                raporty KPI handlowych i controllingowych.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Finanse i controlling</h3>
+              <p>
+                Raporty P&amp;L, MRR, bilans, analizy rentownosci oraz
+                standaryzacja danych finansowych.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Logistyka i operacje</h3>
+              <p>
+                Walidacja i monitoring danych procesowych, integracje API,
+                szybsze reagowanie na zmiany operacyjne.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Utrzymanie BI/SLA</h3>
+              <p>
+                Stabilizacja srodowisk, upgrade, optymalizacja workflow i
+                zmniejszanie ryzyka przestojow raportowania.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Migracje srodowisk BI</h3>
+              <p>
+                Audyt i laczenie wielu srodowisk serwerowych w jedna architekture
+                docelowa. Uporzadkowanie dostepow, procesow i harmonogramow.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Integracja CRM/ERP/e-commerce</h3>
+              <p>
+                Budowa konektorow i wspolnych widokow danych dla raportowania
+                operacyjnego i zarzadczego. Lepsza spojnosc danych miedzy
+                dzialami.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Data Governance i jakosc danych</h3>
+              <p>
+                Standaryzacja definicji metryk i zasad walidacji danych. Wsparcie
+                zespolow BI/IT w budowie trwalych praktyk zarzadzania danymi.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Analityka predykcyjna</h3>
+              <p>
+                Modele i raporty wspierajace planowanie popytu, zapasow oraz
+                obciazenia operacyjnego. Lepsze decyzje dzieki porownaniu
+                scenariuszy i trendow.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="panel">
+            <h2>Jak to dziala w praktyce</h2>
+            <p class="sub">
+              Po zatwierdzeniu zakresu biznesowego uruchamiamy standaryzowany
+              przeplyw danych, ktory laczy integracje, transformacje i kontrole
+              jakosci w jednym modelu operacyjnym.
+            </p>
+            <div class="stack-diagram">
+              <div class="layer">
+                <small>Zrodla danych</small>
+                <strong>
+                  ERP, CRM, e-commerce, finanse, marketing, SQL, API i pliki
+                </strong>
+                <p>
+                  Integrujemy systemy biznesowe i dane operacyjne bez
+                  koniecznosci przebudowy calego ekosystemu klienta.
+                  Organizacja otrzymuje jedno, uporzadkowane miejsce danych
+                  gotowych do dalszego modelowania.
+                </p>
+              </div>
+              <div class="layer">
+                <small>Ingestion</small>
+                <strong>Airbyte</strong>
+                <p>
+                  Dane sa pobierane automatycznie zgodnie z harmonogramem i
+                  zasadami incremental. Ograniczamy reczne importy i ryzyko
+                  niespojnosci miedzy systemami.
+                </p>
+              </div>
+              <div class="layer">
+                <small>Transformacja i orkiestracja</small>
+                <strong>dbt + Dagster</strong>
+                <p>
+                  Logika danych jest wersjonowana i testowana jako kod, co
+                  ulatwia przeglady techniczne oraz audyt zmian. Pipeline ma jasne
+                  zaleznosci, monitoring i przewidywalny harmonogram.
+                </p>
+              </div>
+              <div class="layer">
+                <small>Warstwa DWH</small>
+                <strong>Snowflake / PostgreSQL</strong>
+                <p>
+                  Snowflake sprawdza sie w scenariuszach enterprise i
+                  zmiennym obciazeniu zapytan, a PostgreSQL w szybkim starcie
+                  i mniejszych wdrozeniach.
+                  Architekture dobieramy do wolumenu danych, obciazenia i
+                  planu wzrostu.
+                </p>
+              </div>
+              <div class="layer">
+                <small>Front BI</small>
+                <strong>Tableau / Power BI</strong>
+                <p>
+                  Twoj zespol moze zostac przy obecnym narzedziu raportowym i
+                  nie traci dotychczasowych inwestycji. Modernizujemy
+                  backend, zeby raporty byly szybsze i stabilniejsze.
+                </p>
+              </div>
+            </div>
+            <div class="diagram-block">
+              <img
+                src="flow-diagram1.png"
+                alt="Przykladowy przeplyw danych: import z Pipedrive do warstwy analitycznej"
+              />
+              <div class="diagram-caption">
+                Przyklad rzeczywistego przeplywu: import danych z Pipedrive i
+                przejscie przez warstwy przygotowania danych do raportowania.
+              </div>
+            </div>
+            <p class="small-note">
+              AI przyspiesza realizacje (projektowanie, dokumentacje,
+              onboarding), jednak kazda zmiana przechodzi przeglad i testy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Zrodla danych i systemy biznesowe</h2>
+          <p class="sub">
+            Projektujemy warstwe danych tak, aby laczyla systemy biznesowe,
+            zrodla SQL oraz dane plikowe/API bez lock-in po stronie narzedzia
+            BI.
+          </p>
+          <div class="cards-3">
+            <article class="card">
+              <h3>Systemy biznesowe</h3>
+              <p>
+                ERP: SAP, Oracle ERP, Microsoft Dynamics 365, NetSuite,
+                Comarch, enova365. CRM i sprzedaz: Salesforce, HubSpot,
+                Dynamics CRM, Pipedrive, Zoho CRM.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Operacje i wsparcie</h3>
+              <p>
+                E-commerce, helpdesk i projekty: Shopify, Magento, WooCommerce,
+                Zendesk, Freshdesk, ServiceNow, Jira, Asana, Monday.com.
+                Dodatkowo integrujemy dane HR i finansowe z systemow
+                wewnetrznych.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Marketing i analityka produktowa</h3>
+              <p>
+                Zrodla marketingowe: Google Ads, Meta Ads, LinkedIn Ads,
+                GA4, Search Console, Mailchimp, HubSpot Marketing.
+                Integrujemy tez eventy produktowe i dane aplikacyjne.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Finanse i platnosci</h3>
+              <p>
+                Integrujemy systemy finansowe i billingowe, m.in. QuickBooks,
+                Xero, Sage Intacct, Stripe, Adyen i PayPal. Dane laczymy z CRM
+                oraz sprzedaza do raportow rentownosci i cash flow.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Komunikacja i wspolpraca</h3>
+              <p>
+                Dane z narzedzi wspolpracy: Slack, Microsoft Teams, SharePoint,
+                Google Drive, Notion i Confluence. To pozwala laczyc KPI
+                operacyjne z kontekstem projektowym i procesowym.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Zrodla SQL i pliki</h3>
+              <p>
+                Snowflake, PostgreSQL, MS SQL Server, MySQL, Oracle Database,
+                BigQuery, Redshift, Databricks SQL. Obslugujemy tez API, SFTP,
+                CSV, Excel, Google Sheets, Parquet, JSON oraz dane z kolejek i
+                strumieni zdarzen.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Cloud i zdarzenia</h3>
+              <p>
+                Obslugujemy dane z AWS, Azure i GCP: S3, Azure Blob, BigQuery,
+                Pub/Sub, Event Hub oraz Kafka. Umozliwia to raportowanie near
+                real-time i integracje zdarzen aplikacyjnych.
+              </p>
+            </article>
+            <article class="card">
+              <h3>HR i obszar people</h3>
+              <p>
+                Integrujemy dane kadrowe i rekrutacyjne z systemow takich jak
+                Workday, BambooHR, Greenhouse i lokalne HRM. Dzięki temu latwiej
+                analizowac koszty pracy, absencje i retencje.
+              </p>
+            </article>
+            <article class="card">
+              <h3>IoT i produkcja</h3>
+              <p>
+                Laczymy dane z maszyn, systemow MES i czujnikow przemyslowych.
+                To wspiera monitoring efektywnosci, awaryjnosci i planowanie
+                produkcji.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="footer-cta">
+          <h2>Sprawdzmy, jak moze wygladac sciezka modernizacji BI w Twojej firmie</h2>
+          <p class="muted">
+            30 minut rozmowy: aktualny stack, potencjal oszczednosci, plan
+            pierwszych krokow.
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary">Umow konsultacje</a>
+            <a href="#" class="btn btn-ghost">Popros o wycene</a>
+            <a href="#" class="btn btn-ghost">Assessment 2-3 tygodnie</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
